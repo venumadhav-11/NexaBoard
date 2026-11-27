@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NexaBoard — a dark, modern workspace for tasks and notes." />
+  <meta name="theme-color" content="#111216" />
+  <title>NexaBoard — Dark Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Nexa<span class="brand-light">Board</span></span>
+      </a>
+
+      <div class="workspace-switcher">
+        <div class="workspace-avatar">N</div>
+        <div class="workspace-copy"><strong>Nova Studio</strong><small>Personal workspace</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-item" href="#tasks"><span class="nav-icon">☷</span> My tasks <span class="nav-count" id="navTaskCount">6</span></a>
+        <a class="nav-item" href="#notes"><span class="nav-icon">▧</span> Notes</a>
+        <a class="nav-item" href="#activity"><span class="nav-icon">◷</span> Activity</a>
+      </nav>
+
+      <div class="nav-label projects-label">YOUR PROJECTS <button class="tiny-plus" id="addProjectBtn" title="Add project">+</button></div>
+      <div class="project-link"><span class="project-dot violet"></span> Website redesign</div>
+      <div class="project-link"><span class="project-dot mint"></span> Mobile application</div>
+      <div class="project-link"><span class="project-dot orange"></span> Marketing launch</div>
+
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-spark">✦</div>
+          <strong>Make room for big ideas.</strong>
+          <p>Keep your team moving with a clearer workflow.</p>
+          <button id="learnMoreBtn">Explore workspace <span>↗</span></button>
+        </div>
+        <a class="nav-item settings-link" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+        <div class="profile">
+          <div class="profile-avatar">VM</div>
+          <div class="profile-copy"><strong>Venu Madhav</strong><small>Workspace admin</small></div>
+          <span class="profile-more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..." /></div>
+          <button class="icon-button" id="notificationBtn" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">VM</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR WORKSPACE  /  PROJECT OVERVIEW</div>
+          <h1>Good to see you, Venu <span class="wave">✦</span></h1>
+          <p class="subheading">Plan your work. Track progress. Keep everything moving.</p>
+        </div>
+        <button class="primary-button" id="newTaskBtn"><span>＋</span> Create new task</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Workspace statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon purple-icon">▤</span><span class="stat-trend positive">↗ 12.8%</span></div>
+          <div class="stat-number" id="totalTasks">06</div><div class="stat-label">Total tasks</div>
+          <div class="stat-foot">Across all your projects</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon green-icon">✓</span><span class="stat-trend positive">↗ 8.2%</span></div>
+          <div class="stat-number" id="completedTasks">02</div><div class="stat-label">Completed</div>
+          <div class="stat-foot">Great progress this week</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon amber-icon">◷</span><span class="stat-trend neutral">In progress</span></div>
+          <div class="stat-number" id="pendingTasks">04</div><div class="stat-label">Pending tasks</div>
+          <div class="stat-foot">Keep the momentum going</div>
+        </article>
+        <article class="stat-card progress-stat">
+          <div class="stat-top"><span class="stat-icon blue-icon">◎</span><span class="stat-trend positive">On track</span></div>
+          <div class="progress-number"><span id="completionRate">33</span><small>%</small></div>
+          <div class="stat-label">Completion rate</div>
+          <div class="mini-progress"><span id="progressBar"></span></div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="tasks">
+        <article class="panel task-panel">
+          <div class="panel-heading">
+            <div><h2>My tasks</h2><p>A quick look at what needs your attention.</p></div>
+            <button class="text-button" id="viewAllBtn">View all <span>→</span></button>
+          </div>
+          <div class="task-toolbar">
+            <div class="filter-tabs" id="filterTabs">
+              <button class="filter-tab selected" data-filter="all">All tasks</button>
+              <button class="filter-tab" data-filter="In progress">In progress</button>
+              <button class="filter-tab" data-filter="Completed">Completed</button>
+            </div>
+            <span class="task-total" id="taskTotalLabel">6 tasks</span>
+          </div>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span>✧</span><strong>No tasks found</strong><p>Try another filter or create a new task.</p>
+          </div>
+        </article>
+
+        <div class="right-column">
+          <article class="panel progress-panel">
+            <div class="panel-heading compact-heading"><div><h2>Work overview</h2><p>Tasks completed this week</p></div><button class="more-button" aria-label="More options">•••</button></div>
+            <div class="weekly-chart">
+              <div class="chart-y-labels"><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></div>
+              <div class="chart-area">
+                <div class="chart-grid"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="chart-bars">
+                  <div class="bar-wrap"><span class="bar" style="height:38%"></span><small>Mon</small></div>
+                  <div class="bar-wrap"><span class="bar" style="height:63%"></span><small>Tue</small></div>
+                  <div class="bar-wrap"><span class="bar active-bar" style="height:82%"></span><small>Wed</small></div>
+                  <div class="bar-wrap"><span class="bar" style="height:52%"></span><small>Thu</small></div>
+                  <div class="bar-wrap"><span class="bar" style="height:70%"></span><small>Fri</small></div>
+                  <div class="bar-wrap"><span class="bar muted-bar" style="height:27%"></span><small>Sat</small></div>
+                  <div class="bar-wrap"><span class="bar muted-bar" style="height:17%"></span><small>Sun</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend"><span><i class="legend-dot"></i> Tasks completed</span><strong>+18.4% <small>vs last week</small></strong></div>
+          </article>
+
+          <article class="panel activity-panel" id="activity">
+            <div class="panel-heading compact-heading"><div><h2>Team activity</h2><p>Latest workspace updates</p></div><button class="more-button" aria-label="More options">•••</button></div>
+            <div class="activity-list">
+              <div class="activity-item"><div class="activity-avatar activity-purple">VM</div><div><p><strong>You</strong> completed a task</p><small>Homepage wireframe · 2 hours ago</small></div></div>
+              <div class="activity-item"><div class="activity-avatar activity-green">DS</div><div><p><strong>Design team</strong> shared an update</p><small>Website redesign · 5 hours ago</small></div></div>
+              <div class="activity-item"><div class="activity-avatar activity-orange">MK</div><div><p><strong>Marketing</strong> added a new task</p><small>Marketing launch · Yesterday</small></div></div>
+            </div>
+            <button class="activity-link" id="activityBtn">See all activity <span>→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel notes-panel" id="notes">
+        <div class="panel-heading">
+          <div><h2>My notes</h2><p>Keep useful ideas, reminders and project details in one place.</p></div>
+          <button class="primary-button" id="newNoteBtn"><span>＋</span> Add note</button>
+        </div>
+        <div class="notes-toolbar">
+          <div class="notes-search"><span>⌕</span><input id="noteSearch" type="search" placeholder="Search your notes..." /></div>
+          <span class="task-total" id="noteCount">0 notes</span>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+        <div class="empty-state" id="notesEmpty" hidden>
+          <span>✧</span><strong>No notes yet</strong><p>Add your first note to keep an idea or reminder handy.</p>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 NexaBoard. Built for focused work.</span><span class="system-status"><i></i> All systems operational <span class="footer-divider">·</span> <span id="serverStatus">Checking server...</span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <form class="task-modal" id="taskForm">
+      <div class="modal-header"><div><span class="modal-kicker">WORKSPACE TASK</span><h2 id="modalTitle">Create a task</h2></div><button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button></div>
+      <label for="taskName">Task name</label>
+      <input id="taskName" name="taskName" placeholder="e.g. Prepare project presentation" maxlength="70" required />
+      <div class="form-row">
+        <div><label for="taskProject">Project</label><select id="taskProject"><option>Website redesign</option><option>Mobile application</option><option>Marketing launch</option></select></div>
+        <div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+      </div>
+      <label for="taskStatus">Status</label>
+      <select id="taskStatus"><option>In progress</option><option>To do</option><option>Completed</option></select>
+      <div class="modal-actions"><button type="button" class="cancel-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save task <span>→</span></button></div>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="noteModal" hidden>
+    <form class="task-modal" id="noteForm">
+      <div class="modal-header"><div><span class="modal-kicker">PERSONAL WORKSPACE</span><h2 id="noteModalTitle">Create a note</h2></div><button type="button" class="modal-close" id="closeNoteModal" aria-label="Close">×</button></div>
+      <label for="noteTitle">Note title</label>
+      <input id="noteTitle" maxlength="65" placeholder="e.g. Deployment checklist" required />
+      <label for="noteBody">Your note</label>
+      <textarea id="noteBody" rows="6" maxlength="1200" placeholder="Write your thoughts, reminders or project details..." required></textarea>
+      <div class="modal-actions"><button type="button" class="cancel-button" id="cancelNoteModal">Cancel</button><button type="submit" class="primary-button">Save note <span>→</span></button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
